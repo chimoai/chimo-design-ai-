@@ -1,12 +1,221 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chimo Design AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chimo Design AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101322;
+ color:white;
+}
+header{
+ background:#191f35;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #7c5cff;
+}
+header h1{margin:0;color:#a895ff}
+header p{color:#ccc}
+main{max-width:850px;margin:auto;padding:20px}
+.panel{
+ background:#1b2239;
+ padding:20px;
+ border-radius:15px;
+ margin-bottom:20px;
+}
+h2{color:#b6a5ff}
+label{display:block;margin:15px 0 7px}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #444c68;
+ border-radius:8px;
+ background:#101629;
+ color:white;
+ font-size:16px;
+}
+textarea{min-height:85px}
+button{
+ border:0;
+ padding:14px;
+ border-radius:9px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.primary{background:#795cff;color:white;width:100%;margin-top:15px}
+.secondary{background:#343d5c;color:white;width:100%;margin-top:10px}
+canvas{
+ display:block;
+ width:100%;
+ max-width:400px;
+ height:auto;
+ margin:20px auto;
+ border-radius:8px;
+ background:white;
+}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
 </head>
 <body>
-  <h1>Bienvenue sur Chimo Design AI</h1>
-  <p>Votre créativité, notre intelligence artificielle.</p>
+
+<header>
+<h1>CHIMO DESIGN AI</h1>
+<p>Votre créativité, notre intelligence artificielle.</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>🎨 Crée ton affiche</h2>
+
+<label>Titre de ton affiche</label>
+<input id="title" placeholder="Exemple : GRANDE SOIRÉE">
+
+<label>Description</label>
+<textarea id="subtitle" placeholder="Écris ton message ici..."></textarea>
+
+<label>Nom ou marque</label>
+<input id="brand" placeholder="Exemple : CHIMO EVENT">
+
+<label>Style de ton affiche</label>
+<select id="style">
+<option value="modern">Moderne</option>
+<option value="party">Soirée / Événement</option>
+<option value="business">Business</option>
+<option value="elegant">Élégant</option>
+</select>
+
+<label>Couleur principale</label>
+<input type="color" id="color" value="#795cff">
+
+<label>Ajouter une photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<button class="primary" onclick="createPoster()">✨ Créer mon affiche</button>
+</div>
+
+<div class="panel">
+<h2>👀 Aperçu de ton affiche</h2>
+<canvas id="poster" width="800" height="1000"></canvas>
+<button class="primary" onclick="downloadPoster()">⬇️ Télécharger mon affiche</button>
+<button class="secondary" onclick="createPoster()">Actualiser l'affiche</button>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Chimo Design AI</p>
+<p>Créativité sans limites.</p>
+</footer>
+
+<script>
+const canvas=document.getElementById("poster");
+const ctx=canvas.getContext("2d");
+let uploadedImage=null;
+
+document.getElementById("photo").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(event){
+  const img=new Image();
+  img.onload=function(){
+   uploadedImage=img;
+   createPoster();
+  };
+  img.src=event.target.result;
+ };
+ reader.readAsDataURL(file);
+});
+
+function createPoster(){
+ const title=document.getElementById("title").value || "TON GRAND ÉVÉNEMENT";
+ const subtitle=document.getElementById("subtitle").value || "Ajoute ton message ici";
+ const brand=document.getElementById("brand").value || "CHIMO DESIGN AI";
+ const color=document.getElementById("color").value;
+ const style=document.getElementById("style").value;
+
+ ctx.fillStyle="#101322";
+ ctx.fillRect(0,0,800,1000);
+
+ if(uploadedImage){
+  const ratio=Math.max(800/uploadedImage.width,1000/uploadedImage.height);
+  const w=uploadedImage.width*ratio;
+  const h=uploadedImage.height*ratio;
+  ctx.drawImage(uploadedImage,(800-w)/2,(1000-h)/2,w,h);
+  ctx.fillStyle="rgba(0,0,0,0.58)";
+  ctx.fillRect(0,0,800,1000);
+ }
+
+ if(style==="elegant"){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=8;
+  ctx.strokeRect(35,35,730,930);
+ }
+ if(style==="party"){
+  ctx.fillStyle=color;
+  ctx.globalAlpha=0.2;
+  ctx.fillRect(0,0,800,1000);
+  ctx.globalAlpha=1;
+ }
+ if(style==="business"){
+  ctx.fillStyle="#171c2c";
+  ctx.fillRect(0,0,800,1000);
+ }
+
+ ctx.textAlign="center";
+ ctx.fillStyle=color;
+ ctx.font="bold 35px Arial";
+ ctx.fillText(brand.toUpperCase(),400,150);
+
+ ctx.fillStyle="white";
+ ctx.font="bold 76px Arial";
+ const words=title.toUpperCase().split(" ");
+ let line="";
+ let y=390;
+ for(let i=0;i<words.length;i++){
+  let test=line+words[i]+" ";
+  if(ctx.measureText(test).width>680 && line){
+   ctx.fillText(line.trim(),400,y);
+   line=words[i]+" ";
+   y+=100;
+  }else line=test;
+ }
+ if(line)ctx.fillText(line.trim(),400,y);
+
+ ctx.font="32px Arial";
+ const desc=subtitle.split(" ");
+ let descLine="";
+ let descY=y+100;
+ for(let word of desc){
+  let test=descLine+word+" ";
+  if(ctx.measureText(test).width>650 && descLine){
+   ctx.fillText(descLine.trim(),400,descY);
+   descLine=word+" ";
+   descY+=50;
+  }else descLine=test;
+ }
+ if(descLine)ctx.fillText(descLine.trim(),400,descY);
+
+ ctx.fillStyle=color;
+ ctx.fillRect(250,850,300,7);
+ ctx.fillStyle="white";
+ ctx.font="25px Arial";
+ ctx.fillText("CRÉÉ AVEC CHIMO DESIGN AI",400,920);
+}
+
+function downloadPoster(){
+ const link=document.createElement("a");
+ link.download="chimo-design-ai.png";
+ link.href=canvas.toDataURL("image/png");
+ link.click();
+}
+createPoster();
+</script>
 </body>
 </html>
+
