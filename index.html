@@ -1,221 +1,358 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chimo Design AI</title>
+<title>CHIMO DESIGN AI</title>
 <style>
+:root {
+  --bg:#090b12;
+  --panel:#111521;
+  --card:#171d2b;
+  --text:#f7f8fc;
+  --muted:#929bb0;
+  --accent:#8b70ff;
+  --border:#272e40;
+}
+.light {
+  --bg:#f5f6fb;
+  --panel:#ffffff;
+  --card:#eef0f8;
+  --text:#171927;
+  --muted:#687087;
+  --accent:#7054ed;
+  --border:#dfe2ed;
+}
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101322;
- color:white;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
 }
-header{
- background:#191f35;
- padding:22px 15px;
- text-align:center;
- border-bottom:2px solid #7c5cff;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
 }
-header h1{margin:0;color:#a895ff}
-header p{color:#ccc}
-main{max-width:850px;margin:auto;padding:20px}
-.panel{
- background:#1b2239;
- padding:20px;
- border-radius:15px;
- margin-bottom:20px;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
-h2{color:#b6a5ff}
-label{display:block;margin:15px 0 7px}
-input,textarea,select{
- width:100%;
- padding:13px;
- border:1px solid #444c68;
- border-radius:8px;
- background:#101629;
- color:white;
- font-size:16px;
+.logo{
+  width:40px;height:40px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#9b7aff,#5435d9);
+  display:grid;place-items:center;
+  font-size:21px;font-weight:900;
+  color:white;
 }
-textarea{min-height:85px}
-button{
- border:0;
- padding:14px;
- border-radius:9px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
+.newchat,.navbtn,.upgrade{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:12px;
+  padding:13px;
+  text-align:left;
+  width:100%;
 }
-.primary{background:#795cff;color:white;width:100%;margin-top:15px}
-.secondary{background:#343d5c;color:white;width:100%;margin-top:10px}
-canvas{
- display:block;
- width:100%;
- max-width:400px;
- height:auto;
- margin:20px auto;
- border-radius:8px;
- background:white;
+.newchat{background:var(--accent);color:white;border:0}
+.section-label{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin:4px 0;
 }
-footer{text-align:center;color:#aaa;padding:25px}
+.navbtn{margin-bottom:7px;display:flex;gap:12px;align-items:center}
+.navbtn:hover,.newchat:hover{filter:brightness(1.15)}
+.sidebar-bottom{margin-top:auto}
+.upgrade{
+  background:linear-gradient(135deg,#241b4e,#181b31);
+  border-color:#5744a2;
+  margin-bottom:15px;
+}
+.main{flex:1;min-width:0}
+.topbar{
+  height:72px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+}
+.top-actions{display:flex;gap:10px}
+.iconbtn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 13px;
+}
+.content{
+  max-width:900px;
+  margin:auto;
+  padding:65px 25px 35px;
+}
+.hero{text-align:center;margin-bottom:42px}
+.tag{
+  display:inline-block;
+  padding:8px 13px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:#b6a6ff;
+  border-radius:30px;
+  font-size:12px;
+}
+h1{
+  font-size:clamp(34px,6vw,55px);
+  letter-spacing:-2px;
+  margin:20px 0 12px;
+}
+.gradient{
+  background:linear-gradient(90deg,#a58aff,#6f9aff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.subtitle{color:var(--muted);font-size:16px;line-height:1.7}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin:35px 0;
+}
+.toolcard{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  text-align:left;
+  color:var(--text);
+  transition:.2s;
+}
+.toolcard:hover{border-color:var(--accent);transform:translateY(-3px)}
+.tool-icon{font-size:25px;margin-bottom:12px}
+.toolcard strong{display:block;margin-bottom:7px}
+.toolcard small{color:var(--muted);line-height:1.5}
+.chatbox{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:13px;
+  box-shadow:0 15px 50px #0002;
+}
+#messages{
+  min-height:50px;
+  max-height:350px;
+  overflow:auto;
+  padding:10px;
+}
+.message{
+  padding:13px 15px;
+  border-radius:14px;
+  margin:10px 0;
+  line-height:1.6;
+  white-space:pre-wrap;
+}
+.user{background:#332765;margin-left:35px}
+.bot{background:var(--card);margin-right:35px}
+.inputrow{display:flex;gap:10px;align-items:center}
+#prompt{
+  flex:1;
+  min-width:0;
+  resize:none;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  outline:none;
+  min-height:52px;
+}
+#prompt:focus{border-color:var(--accent)}
+.send{
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:13px;
+  padding:16px 20px;
+  font-weight:700;
+}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:13px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){
+  .sidebar{width:65px;padding:18px 8px}
+  .brand span,.sidebar .section-label,.sidebar .navtext,
+  .sidebar .newchat span,.upgrade{display:none}
+  .brand{justify-content:center}
+  .newchat{font-size:20px;text-align:center;padding:12px 5px}
+  .navbtn{justify-content:center;padding:13px 5px}
+  .topbar{padding:0 13px}
+  .content{padding:45px 15px}
+  .cards{grid-template-columns:1fr 1fr;gap:9px}
+  .toolcard{padding:14px}
+  .inputrow{flex-wrap:wrap}
+  #prompt{width:100%;flex-basis:100%}
+  .send{width:100%}
+}
 </style>
 </head>
 <body>
+<div class="app">
 
-<header>
-<h1>CHIMO DESIGN AI</h1>
-<p>Votre créativité, notre intelligence artificielle.</p>
-</header>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">C</div>
+    <span>CHIMO AI</span>
+  </div>
 
-<main>
-<div class="panel">
-<h2>🎨 Crée ton affiche</h2>
+  <button class="newchat" onclick="newChat()">＋ <span>Nouvelle conversation</span></button>
 
-<label>Titre de ton affiche</label>
-<input id="title" placeholder="Exemple : GRANDE SOIRÉE">
+  <div>
+    <div class="section-label">ESPACE DE TRAVAIL</div>
+    <button class="navbtn" onclick="showHome()">🏠 <span class="navtext">Accueil</span></button>
+    <button class="navbtn" onclick="selectTool('Assistant IA')">💬 <span class="navtext">Assistant IA</span></button>
+    <button class="navbtn" onclick="selectTool('Création d’images')">🎨 <span class="navtext">Studio graphique</span></button>
+    <button class="navbtn" onclick="selectTool('Création de logos')">✦ <span class="navtext">Créateur de logos</span></button>
+    <button class="navbtn" onclick="selectTool('Rédaction')">✍️ <span class="navtext">Rédaction</span></button>
+  </div>
 
-<label>Description</label>
-<textarea id="subtitle" placeholder="Écris ton message ici..."></textarea>
+  <div class="sidebar-bottom">
+    <button class="upgrade" onclick="showPlans()">👑 Passer à Premium<br><small>Découvrir les abonnements</small></button>
+    <button class="navbtn" onclick="showPlans()">💎 <span class="navtext">Mon abonnement</span></button>
+    <button class="navbtn" onclick="toggleTheme()">⚙️ <span class="navtext">Changer de thème</span></button>
+  </div>
+</aside>
 
-<label>Nom ou marque</label>
-<input id="brand" placeholder="Exemple : CHIMO EVENT">
+<main class="main">
+  <header class="topbar">
+    <strong id="pageTitle">CHIMO DESIGN AI</strong>
+    <div class="top-actions">
+      <button class="iconbtn" onclick="toggleTheme()">☀️ / 🌙</button>
+      <button class="iconbtn" onclick="showPlans()">👑 Premium</button>
+    </div>
+  </header>
 
-<label>Style de ton affiche</label>
-<select id="style">
-<option value="modern">Moderne</option>
-<option value="party">Soirée / Événement</option>
-<option value="business">Business</option>
-<option value="elegant">Élégant</option>
-</select>
+  <div class="content">
+    <section class="hero">
+      <span class="tag">✦ L'INTELLIGENCE CRÉATIVE</span>
+      <h1>Bienvenue sur <span class="gradient">CHIMO AI</span></h1>
+      <p class="subtitle">
+        Votre créativité, notre intelligence artificielle.<br>
+        Imaginez. Créez. Innovez.
+      </p>
+    </section>
 
-<label>Couleur principale</label>
-<input type="color" id="color" value="#795cff">
+    <div class="cards">
+      <button class="toolcard" onclick="selectTool('Assistant IA')">
+        <div class="tool-icon">💬</div>
+        <strong>Assistant intelligent</strong>
+        <small>Posez vos questions et obtenez de l'aide.</small>
+      </button>
+      <button class="toolcard" onclick="selectTool('Création d’images')">
+        <div class="tool-icon">🎨</div>
+        <strong>Studio graphique</strong>
+        <small>Préparez vos idées de créations visuelles.</small>
+      </button>
+      <button class="toolcard" onclick="selectTool('Création de logos')">
+        <div class="tool-icon">✦</div>
+        <strong>Créateur de logos</strong>
+        <small>Imaginez une identité pour votre marque.</small>
+      </button>
+      <button class="toolcard" onclick="selectTool('Rédaction')">
+        <div class="tool-icon">✍️</div>
+        <strong>Rédaction professionnelle</strong>
+        <small>Créez des textes et des publicités.</small>
+      </button>
+    </div>
 
-<label>Ajouter une photo</label>
-<input type="file" id="photo" accept="image/*">
-
-<button class="primary" onclick="createPoster()">✨ Créer mon affiche</button>
-</div>
-
-<div class="panel">
-<h2>👀 Aperçu de ton affiche</h2>
-<canvas id="poster" width="800" height="1000"></canvas>
-<button class="primary" onclick="downloadPoster()">⬇️ Télécharger mon affiche</button>
-<button class="secondary" onclick="createPoster()">Actualiser l'affiche</button>
-</div>
+    <div class="chatbox">
+      <div id="messages">
+        <div class="message bot">
+          Bonjour ! 👋 Je suis CHIMO AI.<br>
+          Comment puis-je vous aider aujourd'hui ?
+        </div>
+      </div>
+      <div class="inputrow">
+        <textarea id="prompt" placeholder="Écrivez votre message ici..." rows="1"></textarea>
+        <button class="send" onclick="sendMessage()">Envoyer ➤</button>
+      </div>
+      <div class="hint">CHIMO AI peut faire des erreurs. Vérifiez les informations importantes.</div>
+    </div>
+    <div class="footer">© 2026 CHIMO DESIGN AI · Tous droits réservés</div>
+  </div>
 </main>
-
-<footer>
-<p>© 2026 Chimo Design AI</p>
-<p>Créativité sans limites.</p>
-</footer>
+</div>
 
 <script>
-const canvas=document.getElementById("poster");
-const ctx=canvas.getContext("2d");
-let uploadedImage=null;
+let currentTool = "Assistant IA";
 
-document.getElementById("photo").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=function(event){
-  const img=new Image();
-  img.onload=function(){
-   uploadedImage=img;
-   createPoster();
-  };
-  img.src=event.target.result;
- };
- reader.readAsDataURL(file);
+function addMessage(text,type){
+  const messages=document.getElementById("messages");
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=text;
+  messages.appendChild(div);
+  messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+  const input=document.getElementById("prompt");
+  const text=input.value.trim();
+  if(!text)return;
+  addMessage(text,"user");
+  input.value="";
+  addMessage(
+    "Merci pour votre message ! CHIMO AI doit encore être connecté à un véritable service d'intelligence artificielle pour vous répondre. Votre interface est prête pour cette intégration.",
+    "bot"
+  );
+}
+
+function newChat(){
+  document.getElementById("messages").innerHTML=
+  '<div class="message bot">Nouvelle conversation ! 👋 Que souhaitez-vous faire ?</div>';
+  document.getElementById("prompt").value="";
+}
+
+function selectTool(tool){
+  currentTool=tool;
+  document.getElementById("pageTitle").textContent=tool;
+  document.getElementById("prompt").placeholder="Décrivez votre demande : "+tool+"...";
+  addMessage("Vous avez sélectionné : "+tool+". Décrivez votre projet dans la zone de message.","bot");
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function showHome(){
+  document.getElementById("pageTitle").textContent="CHIMO DESIGN AI";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showPlans(){
+  addMessage("Nos offres seront bientôt disponibles. Les tarifs et les paiements doivent être configurés avant de pouvoir acheter un abonnement.","bot");
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+document.getElementById("prompt").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
 });
-
-function createPoster(){
- const title=document.getElementById("title").value || "TON GRAND ÉVÉNEMENT";
- const subtitle=document.getElementById("subtitle").value || "Ajoute ton message ici";
- const brand=document.getElementById("brand").value || "CHIMO DESIGN AI";
- const color=document.getElementById("color").value;
- const style=document.getElementById("style").value;
-
- ctx.fillStyle="#101322";
- ctx.fillRect(0,0,800,1000);
-
- if(uploadedImage){
-  const ratio=Math.max(800/uploadedImage.width,1000/uploadedImage.height);
-  const w=uploadedImage.width*ratio;
-  const h=uploadedImage.height*ratio;
-  ctx.drawImage(uploadedImage,(800-w)/2,(1000-h)/2,w,h);
-  ctx.fillStyle="rgba(0,0,0,0.58)";
-  ctx.fillRect(0,0,800,1000);
- }
-
- if(style==="elegant"){
-  ctx.strokeStyle=color;
-  ctx.lineWidth=8;
-  ctx.strokeRect(35,35,730,930);
- }
- if(style==="party"){
-  ctx.fillStyle=color;
-  ctx.globalAlpha=0.2;
-  ctx.fillRect(0,0,800,1000);
-  ctx.globalAlpha=1;
- }
- if(style==="business"){
-  ctx.fillStyle="#171c2c";
-  ctx.fillRect(0,0,800,1000);
- }
-
- ctx.textAlign="center";
- ctx.fillStyle=color;
- ctx.font="bold 35px Arial";
- ctx.fillText(brand.toUpperCase(),400,150);
-
- ctx.fillStyle="white";
- ctx.font="bold 76px Arial";
- const words=title.toUpperCase().split(" ");
- let line="";
- let y=390;
- for(let i=0;i<words.length;i++){
-  let test=line+words[i]+" ";
-  if(ctx.measureText(test).width>680 && line){
-   ctx.fillText(line.trim(),400,y);
-   line=words[i]+" ";
-   y+=100;
-  }else line=test;
- }
- if(line)ctx.fillText(line.trim(),400,y);
-
- ctx.font="32px Arial";
- const desc=subtitle.split(" ");
- let descLine="";
- let descY=y+100;
- for(let word of desc){
-  let test=descLine+word+" ";
-  if(ctx.measureText(test).width>650 && descLine){
-   ctx.fillText(descLine.trim(),400,descY);
-   descLine=word+" ";
-   descY+=50;
-  }else descLine=test;
- }
- if(descLine)ctx.fillText(descLine.trim(),400,descY);
-
- ctx.fillStyle=color;
- ctx.fillRect(250,850,300,7);
- ctx.fillStyle="white";
- ctx.font="25px Arial";
- ctx.fillText("CRÉÉ AVEC CHIMO DESIGN AI",400,920);
-}
-
-function downloadPoster(){
- const link=document.createElement("a");
- link.download="chimo-design-ai.png";
- link.href=canvas.toDataURL("image/png");
- link.click();
-}
-createPoster();
 </script>
 </body>
 </html>
-
