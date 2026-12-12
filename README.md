@@ -1,2 +1,2 @@
-# Ré uzi-design-ai-
+# chimo-design-ai-
 AI Flyer Generator - Create professional posters with AI
